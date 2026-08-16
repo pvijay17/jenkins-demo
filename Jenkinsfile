@@ -22,10 +22,14 @@ pipeline {
             }
         }
 
-        stage('Docker Build') {
-            steps {
-                sh 'docker build -t jenkins-demo:1.0 .'
-            }
-        }
+      stage('Docker Build') {
+          steps {
+              sh '''
+                  export PATH="/opt/homebrew/bin:$PATH"
+                  docker --version
+                  docker build -t jenkins-demo:1.0 .
+              '''
+          }
+      }
     }
 }
